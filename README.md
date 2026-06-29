@@ -1,16 +1,43 @@
-## Hi there 👋
+# tailroom
 
-<!--
-**tailroom/tailroom** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+<p align="left">
+<pre>
+┌──────────────────────────────────────────────┐
+│ headroom │   packet data   │   tailroom      │
+└──────────────────────────────────────────────┘
+                    tail →
+</pre>
+</p>
 
-Here are some ideas to get you started:
+tailroom is the contiguous region after packet data in a packet buffer.
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+it is used to append headers or trailers without reallocating memory.
+
+<pre>
+RX:
+[ alloc ]
+┌──────────────────────────────┐
+│ head | data | tailroom       │
+└──────────────────────────────┘
+
+TX:
+push()
+┌──────────────────────────────┐
+│ head | expanded data | tail  │
+└──────────────────────────────┘
+</pre>
+
+used in linux skb, xdp, af_xdp, dpdk.
+
+if tailroom is wrong you corrupt memory or fall off fast path.
+
+---
+
+<pre>
+// idea
+data + tailroom == in-place packet growth
+</pre>
+
+<pre>
+move pointers, not packets.
+</pre>
