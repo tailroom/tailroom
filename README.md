@@ -30,14 +30,3 @@ push()
 used in linux skb, xdp, af_xdp, dpdk.
 
 if tailroom is wrong you corrupt memory or fall off fast path.
-
----
-
-<pre>
-// idea
-data + tailroom == in-place packet growth
-</pre>
-
-<pre>
-move pointers, not packets.
-</pre>
